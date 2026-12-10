@@ -1,2 +1,46 @@
 (iv)
+\subsection*{4.1 Linear Stability Analysis}
 
+The system is:
+\[\frac{d\theta}{dt} = \frac{s^2 - \cos \theta}{s}, \quad \frac{ds}{dt} = -\sin \theta - D s^2\]
+
+The Jacobian matrix \(J\) is:
+\[J = \begin{pmatrix} \frac{\sin \theta}{s} & 1 + \frac{\cos \theta}{s^2} \\ -\cos \theta & -2Ds 
+\end{pmatrix} 
+\]
+
+At the equilibrium point, we know \(\theta^* = \arctan(-D)\) and \(\cos \theta^* = (s^*)^2\). Thus, \(\sin \theta^* = -D(s^*)^2\). Substituting these into \(J\):
+\[J^* = \begin{pmatrix} -D s^* & 2 \\ -(s^*)^2 & -2D s^* 
+\end{pmatrix} 
+\]
+
+The trace \(\tau\) and determinant \(\Delta\) are:
+\[\tau = -3D s^*, \quad \Delta = 2(1+D^2)^{3/2} \]
+Note that \(\Delta > 0\) for all \(D\). Therefore, the equilibrium is never a saddle point.
+
+\subsection*{4.2 Classification for \(D > 0\) and \(D = 0\)}
+
+\begin{itemize}
+    \item \textbf{For \(D > 0\):} The trace \(\tau = -3D s^* < 0\). Since \(\Delta > 0\) and \(\tau < 0\), the equilibrium is a \textbf{stable spiral (focus)}. This means any small perturbation will lead to damped oscillations, and the glider will eventually settle into a steady glide.
+    \item \textbf{For \(D = 0\):} The trace \(\tau = 0\) and \(\Delta = 2 > 0\). The eigenvalues are purely imaginary. The equilibrium is a \textbf{center}. There is no damping, and the glider will oscillate forever in closed orbits.
+\end{itemize}
+
+\subsection*{4.3 Is there a Bifurcation?}
+
+Figure \ref{fig:bifurcation} clearly shows the dramatic change in the phase portrait between \(D=0\) and \(D=0.5\):
+
+\begin{itemize}
+    \item \textbf{Left (\(D=0\)):} The blue line is a closed loop (center), representing perpetual phugoid oscillation. The magenta line escapes to the right, showing the glider looping the loop.
+    \item \textbf{Right (\(D=0.5\)):} The closed loop is destroyed. Both the high-speed (magenta) and low-speed (blue) trajectories spiral inward and are attracted to the red equilibrium point.
+\end{itemize}
+
+\textbf{Conclusion:} 
+Strictly speaking, this is \textbf{not a standard bifurcation} because the number of equilibria remains unchanged. However, it marks a critical physical transition: the system changes from a \textbf{conservative} state (\(D=0\), closed orbits) to a \textbf{dissipative} state (\(D>0\), stable spiral). Thus, \(D=0\) is the exact threshold between perpetual flight and eventual steady glide.
+
+\begin{figure}[H]
+    \centering
+    % Ensure you uploaded the image to Overleaf and named it correctly
+    \includegraphics[width=1\textwidth]{aeroplane Bifurcation Analysis.pdf} 
+    \caption{Phase portraits for \(D=0\) (left) and \(D=0.5\) (right). The transition from a center to a stable spiral demonstrates the qualitative change in system behavior.}
+    \label{fig:bifurcation}
+\end{figure}
