@@ -1,2 +1,23 @@
-(v)
+We can generally expect that Runge Kutta 2 method will have an accuracy up to order 2. Using the rescaled time system: $\frac{d\theta}{d\tau}=s^2-\cos(\theta)$  $\frac{ds}{d\tau}=-s\sin(\theta)-Ds^3$, we can write this in vector form with $u=\begin{pmatrix} \theta \\ s\end{pmatrix}$ then $\frac{du}{d\tau}=\begin{pmatrix}  s^2-\cos(\theta) \\ -\sin(\theta)-Ds^3 \end{pmatrix}$. This is purely for the ease of implementation in Q5.m. 
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{order_comparison.png}
+    \caption{Plot for the errors of the RK2 method for this system}
+    \label{fig:placeholder}
+\end{figure}
+
+The first figure yielded from running Q5.m shows a parallel line for the RK2 method to a plot for $h^2$, only shifted down. This means we can expect to satisfy $E(h)=Ch^p$ for all our errors. We should expect $p \rightarrow 2$ for RK2. We also see $E(\frac{h}{2})=C(\frac{h}{2})^p$ so it follows that $\frac{E(h)}{E(\frac{h}{2})}=2^p$ which rearranged to tell us that $p=\frac{\log(\frac{E(h)}{E(\frac{h}{2})})}{log(2)}$. The output of Q5.m shows us the following values of p
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|c}
+         h& p\\
+         0.1& 2.0192\\
+         0.05& 2.0122 \\   
+         0.025& 2.0068  \\  
+         0.0125& 2.0036\\
+    \end{tabular}
+    \caption{Caption}
+    \label{tab:placeholder}
+\end{table}
+From which we can clearly see as $h \rightarrow 0$, $p \rightarrow 2$, which confirms we can expect our order of convergence to be approximately 2. In order to calculate the errors we use the ode45 with small tolerances in order to obtain a reasonably accurate result. For the purpose of this experiment we consider ode45 solution to be the 'true' value. Additionally we should not expect much numerical instability to arise except for cases of large D. We used RK2 for our chosen numerical method as it has expected error of $O(h^2)$ compared to Euler methods which expect errors of $O(h)$. It additionally required limited additional computation of only one extra function evaluation per step. RK2 is not A-stable but does have a better stability range than forward Euler. However we can limit this impact by investigating at small timesteps.

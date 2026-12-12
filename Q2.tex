@@ -1,2 +1,32 @@
-(ii)
+The equilibria of the system (2) occur when the rates of change of both \(\theta\) and \(s\) with respect to time are zero. 
+
+\[\frac{d\theta}{dt}=\frac{s^2-\cos\theta}{s}=0 \Rightarrow s^2=\cos\theta\]
+\[\frac{ds}{dt}=-\sin\theta-Ds^2=0 \Rightarrow s^2=-\frac{\sin\theta}{D}\]
+if \(D\neq0\). 
+
+For both to hold, we must have 
+\[\cos\theta=-\frac{\sin\theta}{D} \Rightarrow D=-\tan\theta\] 
+
+Considering \(0< D\leq4\) and substituting \(D = -\tan\theta\) leads to \(-4\leq\tan\theta<0\). 
+However, as \(s^2=\cos\theta\), we must also have \(\cos\theta\geq0\). It is only possible for cos to be positive and tan negative in a period of \(2\pi\) when \(-\frac{\pi}{2}<\theta\leq0\) (or equivalently \(\frac{3\pi}{2}<\theta\leq2\pi\) using our convention of \(0\leq\theta\leq2\pi\)). We then get \[\arctan(-4)\leq\theta<0\] 
+(or \((\arctan(-4)+2\pi)\leq\theta<2\pi\) using our convention of \(0\leq\theta\leq2\pi\)) with a single value of arctan(-4) specified.
+
+If \(D=0\), \(-\sin\theta=0\), giving \(\theta=0 \) or \(\theta=\pi\) (as \(\theta\) is defined in physical space so ranges from 0 to \(2\pi\)). 
+Taking \(\theta=0\) and substituting into the first differential equation gives \(s^2=1\) and so \(s=1\), as \(s\geq0\).
+Note that substituting \(\theta=\pi\) into the first equation gives \(s^2=-1\), which does not make sense in a physical setting so we will disregard this value. 
+
+% relate to glide ratio of the aircraft here
+
+% This section on s values might well be cut out
+Then finding the equilibrium values for \(s\) using the relation \(s^2=\cos\theta\):
+\[\cos(-\arctan4)\leq s^2<\cos0\]
+\[\frac{1}{\sqrt{17}}\leq s^2<1\]
+% WolframAlpha reference for simplification of cos(arctan) - probably don't have space to explain how to get here. Include in references?
+\[17^{-\frac{1}{4}}\leq s\leq1\]
+as \(s\geq0\) and \(s=1\) is included from the scenario \(D=0\). 
+
+The equilibria occur when \(\frac{d\theta}{dt}=0\) and \(\frac{ds}{dt}=0\) at the same time, so these are
+\[(\theta,s)=(\theta, \sqrt{\cos\theta})\]
+for \(-\arctan(4)\leq\theta\leq0\), or equivalently instead parametrised by D:
+
 
