@@ -1,1 +1,47 @@
-(iii)
+Before tackling this question we must define a conservative system to be one such that no energy is lost. That is to say, there is zero damping. As such, we should suppose there exists a function $H(\theta, s)$ which does not change, in other words $\frac{dH}{dt} = 0$.
+
+Let us begin with substituting $D=0$ yielding the equations:
+
+$$\frac{d\theta}{dt} = \frac{s^2 - cos(\theta)}{s} ~~~~(1)~~~~~~~~~~~~~\frac{ds}{dt} = -sin(\theta)~~~~(2)$$
+
+Division of equation (2) by (1) yields that
+$\frac{ds}{d\theta} = \frac{-s \sin(\theta)}{s^2-\cos(\theta)}$. Which we rearrange to find $(s^2-\cos(\theta))ds + s\sin(\theta)d\theta=0$. We can recognise the form of an exact differential equation:
+$$M(\theta,s)ds + N(\theta,s)d\theta = 0 ~~~\text{with}~~~M(\theta,s)=s^2-\cos(\theta) ~,~~~~~N(\theta,s)=s\sin(\theta)$$
+
+as we see $\frac{\partial M}{\partial \theta} =  \sin(\theta)=\frac{\partial N}{\partial s}$. It therefore follows that $dH=\frac{\partial H}{\partial s}ds + \frac{\partial H}{\partial \theta}d\theta \implies \frac{\partial H}{\partial s} = s^2-\cos(\theta)~, ~~  \frac{\partial H}{\partial \theta} = s\sin(\theta)$. Integrating with respect to s and $\theta$ shows us the values for $f(\theta)$ and $g(s)$. $H(\theta,s) = \int (s^2 - \cos(\theta))ds = \frac{s^3}{3} - s\cos(\theta) + f(\theta)$ and 
+$H(\theta,s) = \int s\sin(\theta)d\theta = -s\cos(\theta) + g(s)$.
+
+It follows from these two that: 
+$f(\theta) = 0,~~ g(s) = \frac{s^3}{3} \implies H(\theta, s) = \frac{s^3}{3} - s\cos(\theta) + C$
+For some constant C. For simplicity of proof we choose C = 0, and we see that $H(\theta,s) = \frac{s^3}{3}-s\cos(\theta)$. Using the multivariable chain rule we can verify this to be constant:
+$\frac{dH}{dt}=\frac{\partial H}{\partial s}\frac{ds}{dt} + \frac{\partial H}{\partial \theta}\frac{d\theta}{dt} = (s^2-\cos(\theta))\frac{ds}{dt} + (s\sin(\theta))\frac{d\theta}{dt}$
+Substituting our initial definitions of $\frac{ds}{dt}$ and $\frac{d\theta}{dt}$ we get
+$$\frac{dH}{dt} = (s^2-\cos(\theta))(-\sin(\theta)) + (s\sin(\theta))\left(\frac{s^2-\cos(\theta)}{s}\right)$$
+$$\frac{dH}{dt}=-s^2\sin(\theta)+\sin(\theta)\cos(\theta)+s^2\sin(\theta)-\sin(\theta)\cos(\theta)$$
+$$\implies \frac{dH}{dt}=0$$
+This confirms our conserved quantity to be $\frac{s^3}{3}-s\cos(\theta)+C_1$ for some $C_1$.
+We can see from this that $\frac{s^3}{3}-s\cos(\theta)=C_2$ for $C_2=-C_1$. It becomes obvious from this that $C_2$ is determined only by the initial condition, which makes intuitive sense from the definition of a conservative system. 
+
+We see from task 2 $D=0$ at $(0,1)$ and from our conserved quantity we see it must follow the curve $H(\theta,s)=\frac{s^3}{3}-s\cos(\theta)=C_2$. Substituting gives us $H(0,1) = \frac{1}{3}-1 = -\frac{2}{3}=C_2$. Rearranging $H(\theta,s)$ becomes $\cos(\theta) = \frac{s^3}{3} - \frac{C_2}{s}$ (3). We know from task 1 $s = v/v* > 0$, therefore for all $C_2 < 0$, $\cos(\theta) > 0 \implies -\frac{\pi}{2} < \theta < \frac{\pi}{2}$. This shows that the angle of the glider is bounded for $-\frac{2}{3}<C_2<0$ and therefore cannot loop. This is shown in the phase portrait as any curves inside the red. For any $C_2 > 0$ we see that $\theta$ is always increasing, shown by the differential equation $\frac{d\theta}{dt} = \frac{s^2-\cos(\theta)}{s}$ with substitution of (3) becomes $\frac{d\theta}{dt}=\frac{s^2 - (\frac{s^2}{3} - \frac{C_2}{s})}{s} = \frac{2s}{3} + \frac{C_2}{s^2}$. Given $s>0, C_2 > 0$ we see the angle is always increasing, that is to say, the glider is looping, shown in the phase portrait as the bell curves above the red.
+
+The separatrix, highlighted by the red curve is defined at $C_2 = 0$, so therefore $\frac{s^3}{3}-s\cos(\theta)=0 \implies s=\sqrt{3\cos(\theta)}$. The initial conditions to achieve this can be expressed as $\frac{s_0^3}{3}-s_0\cos(\theta_0)=0$. Factorising shows $s_0(\frac{s_0^2}{3}-\cos(\theta_0))=0$, for which enforcing $s>0$ yields $\frac{s_0^2}{3}-\cos(\theta_0)=0$ which implies the solution to be $s_0^2 = 3\cos(\theta_0)$. We can determine from this the conditions for phugoid motion where $-\frac{2}{3}<C_2<0$, the launch conditions must satisfy $s_0^2 < 3\cos(\theta_0)$. By converse we can understand the launch conditions for looping motion to be $s_0^2 >  3\cos(\theta_0)$. 
+
+Using the definition of s it follows that the launch speed for the separatrix can be expressed as $(\frac{v_0}{v^*})^2 = 3\cos(\theta_0)$ which rearranges to $v_0 = v* \sqrt{3\cos(\theta_0)}$. Substituting the definition of $v^*$ yields the separating speed to be $v_0 = \sqrt{\frac{6mg\cos(\theta_0)}{\rho S C_L}}$ 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{plotConserved.png}
+    \caption{Phase portrait for values of $\theta$ against s at varying values $C_2$}
+    \label{fig:placeholder}
+\end{figure}
+
+Beginning with $H(\theta,s) = \frac{s^3}{3}-s\cos(\theta)$ and using the chain rule while retaining D, yields $\frac{dH}{dt} = (s^2 - \cos(\theta)\frac{ds}{dt} + s\sin(\theta)\frac{d\theta}{dt}$ and substituting gives $\frac{dH}{dt}=(s^2-\cos(\theta))(-\sin(\theta)-Ds^2)+s\sin(\theta)(\frac{s^2-cos(\theta)}{s}$ simplified to $\frac{dH}{dt} = -Ds^2(s^2-\cos(\theta))$. If D=0 then H would be conserved, but now we see for non-zero D, our quantity H is no longer conserved. The dividing curve will become deformed for any values of $D \ne 0$. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{min_speed_drag.png}
+    \caption{Plot for the minimum speeds for a loop at varying values of D}
+    \label{fig:placeholder}
+\end{figure}
+
+$Q3\_2.m$ calculated values of D in the range 0-0.5 with step 0.1 for $\theta_0=0$, for each D, using ode45 with varying $s_0$ to solve the rescaled system showed if a loop occurs. The glider looks if $\theta$ reaches $2\pi$. Using the interval bisection method approximated the minimum launch speed for a loop. The speeds are shown in figure 2

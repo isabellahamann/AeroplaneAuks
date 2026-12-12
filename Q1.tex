@@ -1,2 +1,31 @@
-(i)
-Example work 2
+We will start by using  \(t\mapsto(v_*/g)t\) and making the equation \(\tau=(g/v_*)t_{old}\), setting \(t_{old}\) as the old time and \(\tau\) as the new time. Also, note that \(v=sv_*\) by rearranging.
+
+
+Now we will substitute these, along with \(v_*=\sqrt{2mg/\rho SC_L}\) and \(D=C_D/C_L\), into \((1)\).
+%% Could maybe even be incorporated in more concisely later/cut out here if need be
+% Could add 'note that v_* is constant for a given paper aeroplane in a given setting' - could also explain physical meaning of v_* up here?
+%Also explain physical meaning of time scale and length scale up here, seems to fit more naturally
+
+First, substituting into \(dv/dt\):
+\[\frac{dv}{dt}=\frac{d(sv_*)}{d(\frac{v_*}{g}\tau)}=g\frac{ds}{d\tau}\]
+since \(g\) and \(v_*\) are constant in a given scenario and so can be pulled outside of the derivative (whilst \(s\) and \(\tau\) are variables).
+
+Then, taking the first equation,
+\(m\frac{dv}{dt}=-mg\sin\theta -\frac{1}{2}\rho SC_Dv^2\), and substituting in, we get:
+\[m(g\frac{ds}{d\tau})=-mg\sin\theta -\frac{1}{2}\rho SC_D(s^2\frac{2mg}{\rho SC_L})\]
+\[\frac{ds}{d\tau}=-\sin\theta -Ds^2\]
+
+Now, looking at \(d\theta/dt\):
+\[\frac{d\theta}{dt}=\frac{d\theta}{d(\frac{v_*}{g}\tau)}=\frac{g}{v_*}\frac{d\theta}{d\tau}\]
+
+Using this along with the second equation,
+\(mv\frac{d\theta}{dt}=-mg\cos\theta +\frac{1}{2}\rho SC_Lv^2\),
+we get:
+\[mv(\frac{g}{v_*}\frac{d\theta}{d\tau})=-mg\cos\theta +\frac{1}{2}\rho SC_L(s^2\frac{2mg}{\rho SC_L})\]
+\[\frac{v}{v_*}\frac{d\theta}{d\tau}=-\cos\theta +s^2\]
+\[s\frac{d\theta}{d\tau}=-\cos\theta +s^2\]
+\[\frac{d\theta}{d\tau}=\frac{s^2-\cos\theta}{s}\]
+
+Thus obtaining \((2)\).
+
+Given the new-old time equation, we can say that \(v_*\) is the speed when the weight and lift is equal. \(v_*/g\) is the time taken for the glider to reach the speed \(v_*)\). And \(v_*^2/g\) is the distance covered when the glider travels at speed \(v_*\) for time \(v_*^2/g\).
