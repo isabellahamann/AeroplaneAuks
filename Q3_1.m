@@ -9,7 +9,7 @@ C2 = [-0.66, -0.5, -0.25, 0, 0.25, 0.5, 1];
 figure;
 hold on;
 [C,h] = contour(Theta, S, H, C2);
-clabel(C,h);
+clabel(C,h,FontSize=15);
 
 contour(Theta, S, H, [0,0], 'r', 'LineWidth',2);
 plot(0,1,'ko', 'MarkerFaceColor','k');
