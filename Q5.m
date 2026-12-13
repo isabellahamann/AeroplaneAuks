@@ -39,4 +39,4 @@ loglog(hVal, hVal.^2, '--');
 
 xlabel("Step size");
 ylabel("Errors");
-legend('RK2', 'O(h^2)');
+legend('RK2', 'O(h^2)', 'FontSize', 20);
